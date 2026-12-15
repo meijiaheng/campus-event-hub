@@ -78,3 +78,18 @@ npm run build             # 产物输出到 dist/
    主办方按 `organizer_id` 隔离；统计口径通过 `event_stats()` 只返回聚合数字，不泄露个人信息。
 4. **票号规则**：`CEH + YYMMDD + 6 位随机码`，全局唯一并由数据库唯一索引兜底。
 5. **推荐可解释**：每个推荐项都附带「匹配度 + 理由 + 命中标签」，避免黑箱推荐。
+
+## 八、线上部署信息
+
+| 项 | 值 |
+| --- | --- |
+| 源码仓库 | https://github.com/meijiaheng/campus-event-hub （public，main 分支） |
+| 线上演示 | https://campus-event-hub-roan.vercel.app |
+| 自定义域名 | https://campus-event.rangzijigenghao.online （需在 Namecheap 添加 CNAME 后生效） |
+| Supabase 项目 | 名称 `campus-event-hub`，区域 Singapore（ap-southeast-1），引用 `rgncklmxxrcdvncjqypk` |
+| 数据库直连 | `aws-1-ap-southeast-1.pooler.supabase.com:5432`（`postgres.rgncklmxxrcdvncjqypk`） |
+| 课程报告 | `docs/《低代码开发实践》课程实践报告-校园活动汇.docx`（15 页 / 1.1 万字） |
+
+> 说明：`src/lib/supabase.ts` 内置了公共项目地址与 anon key 作为兜底，因此 Vercel 不配置环境变量也能构建；
+> 如需切换到自己的项目，配置 `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` 即可覆盖。
+> anon key 本就随前端下发，数据安全由 8 张表的 RLS 策略保证，请勿在前端使用 service_role key。
