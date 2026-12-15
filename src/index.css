@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-mist text-ink antialiased;
+  background-image:
+    radial-gradient(1200px 520px at 12% -8%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(900px 480px at 92% 0%, rgba(236, 72, 153, 0.1), transparent 58%);
+  background-repeat: no-repeat;
+}
+
+::selection {
+  @apply bg-indigo-200/70;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200/70 bg-white shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow-lift active:scale-[.98];
+  }
+  .btn-ghost {
+    @apply btn border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-700;
+  }
+  .btn-soft {
+    @apply btn bg-indigo-50 text-indigo-700 hover:bg-indigo-100;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-medium text-slate-600;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+  .table-th {
+    @apply whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .table-td {
+    @apply px-4 py-3 text-sm text-slate-700;
+  }
+}
+
+.ticket-cut {
+  background-image: radial-gradient(circle at 0 50%, transparent 10px, white 10px),
+    radial-gradient(circle at 100% 50%, transparent 10px, white 10px);
+}
+
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
