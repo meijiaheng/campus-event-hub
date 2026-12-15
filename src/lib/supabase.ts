@@ -1,7 +1,13 @@
 import { createClient } from '@supabase/supabase-js'
 
-const url = (import.meta.env.VITE_SUPABASE_URL || '').trim()
-const anonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim()
+// 优先读取环境变量（本地 .env / Vercel Environment Variables）；
+// 未配置时回退到已部署的公共项目地址与 anon key（anon key 本就随前端下发，数据安全由 RLS 保证）
+const FALLBACK_URL = 'https://rgncklmxxrcdvncjqypk.supabase.co'
+const FALLBACK_ANON_KEY =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJnbmNrbG14eHJjZHZuY2pxeXBrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMTg4NjksImV4cCI6MjExMjg5NDg2OX0.93Os617NqMd-7hXWPLOJSxDpCXAzIDJhBPPCtNvx7WY'
+
+const url = (import.meta.env.VITE_SUPABASE_URL || FALLBACK_URL).trim()
+const anonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || FALLBACK_ANON_KEY).trim()
 
 export const isConfigured = Boolean(url && anonKey)
 
