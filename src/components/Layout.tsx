@@ -83,7 +83,8 @@ export default function Layout({ children }: { children: ReactNode }) {
               </Link>
             )}
 
-            <div className="relative">
+            {profile ? (
+              <div className="relative">
               <button
                 onClick={() => setMenuOpen((v) => !v)}
                 className="flex items-center gap-2 rounded-xl border border-line bg-white py-1 pl-1 pr-2.5 text-[13px] transition hover:border-slate-300 hover:shadow-soft"
@@ -128,7 +129,12 @@ export default function Layout({ children }: { children: ReactNode }) {
                   </div>
                 </>
               )}
-            </div>
+              </div>
+            ) : (
+              <Link to="/login" className="btn-primary !h-9 !px-4">
+                登录 / 注册
+              </Link>
+            )}
           </div>
         </div>
       </header>
