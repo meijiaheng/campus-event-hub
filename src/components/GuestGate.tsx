@@ -45,7 +45,7 @@ export default function GuestGate() {
         role="dialog"
         aria-modal="true"
         aria-label="登录提示"
-        className="relative w-full max-w-[392px] animate-pop overflow-hidden rounded-[26px] border border-white/25 bg-white/[.08] shadow-[0_40px_90px_-30px_rgba(2,6,23,.75)] backdrop-blur-2xl"
+        className="relative w-full max-w-[392px] animate-pop overflow-hidden rounded-[26px] border border-white/15 bg-slate-950/60 shadow-[0_40px_90px_-30px_rgba(2,6,23,.85)] backdrop-blur-2xl"
       >
         <div className="pointer-events-none absolute -left-12 -top-16 h-44 w-44 rounded-full bg-brand-500/45 blur-3xl" />
         <div className="pointer-events-none absolute -right-14 -bottom-14 h-44 w-44 rounded-full bg-sky-400/25 blur-3xl" />
@@ -64,8 +64,8 @@ export default function GuestGate() {
             <span className="text-[12px] font-medium tracking-wide text-white/70">校园活动汇</span>
           </div>
 
-          <h2 className="mt-4 text-[20px] font-semibold leading-[1.3] tracking-tight">先登录，还是随便逛逛？</h2>
-          <p className="mt-2 text-[12px] leading-relaxed text-white/50">
+          <h2 className="mt-4 text-[20px] font-semibold leading-[1.3] tracking-tight text-white">先登录，还是随便逛逛？</h2>
+          <p className="mt-2 text-[12px] leading-relaxed text-white/65">
             报名领票、AI 兴趣推荐、志愿时长累计需要登录后使用；不登录也可以先看看有哪些活动。
           </p>
 
@@ -78,12 +78,12 @@ export default function GuestGate() {
           </Link>
           <button
             onClick={dismiss}
-            className="mt-2.5 flex h-11 w-full items-center justify-center rounded-xl border border-white/20 bg-white/[.06] text-[13px] font-medium text-white/80 transition hover:border-white/30 hover:bg-white/[.12]"
+            className="mt-2.5 flex h-11 w-full items-center justify-center rounded-xl border border-white/20 bg-white/10 text-[13px] font-medium text-white transition hover:border-white/30 hover:bg-white/[.12]"
           >
             以游客身份继续浏览
           </button>
 
-          <p className="mt-3 text-center text-[10.5px] text-white/30">演示账号 student@campus.edu.cn · 密码 123456</p>
+          <p className="mt-3 text-center text-[10.5px] text-white/40">演示账号 student@campus.edu.cn · 密码 123456</p>
         </div>
       </div>
     </div>
