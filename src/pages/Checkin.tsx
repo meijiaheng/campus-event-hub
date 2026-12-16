@@ -101,7 +101,7 @@ export default function Checkin() {
     <div className="space-y-6">
       <section className="flex flex-wrap items-end gap-3">
         <div>
-          <h1 className="text-2xl font-bold">现场核销台</h1>
+          <h1 className="text-[22px] font-semibold tracking-tight">现场核销台</h1>
           <p className="mt-1 text-sm text-slate-500">输入或扫描电子票二维码中的票号，系统实时校验并记录核销流水</p>
         </div>
         <div className="ml-auto flex items-center gap-2">
@@ -152,7 +152,7 @@ export default function Checkin() {
             ].map(([label, value]) => (
               <div key={label as string} className="card p-5">
                 <p className="text-[13px] text-slate-500">{label}</p>
-                <p className="mt-1 text-2xl font-bold">{value}</p>
+                <p className="mt-1 text-[22px] font-semibold tracking-tight">{value}</p>
               </div>
             ))}
           </div>

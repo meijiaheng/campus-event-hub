@@ -65,17 +65,18 @@ export default function Manage() {
 
   return (
     <div className="space-y-6">
-      <section className="flex flex-wrap items-center gap-3">
+      <section className="flex flex-wrap items-end gap-3">
         <div>
-          <h1 className="text-2xl font-bold">活动管理后台</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <span className="kicker">Backoffice</span>
+          <h1 className="mt-2.5 text-[22px] font-semibold tracking-tight">活动管理后台</h1>
+          <p className="muted mt-1.5">
             {profile?.role === 'admin' ? '管理员视角：可见全部活动' : '主办方视角：管理自己发布的活动、核销与数据'}
           </p>
         </div>
         <div className="ml-auto flex flex-wrap gap-2">
-          <Link to="/checkin" className="btn-ghost">📲 核销台</Link>
-          <Link to="/manage/analytics" className="btn-ghost">📊 数据看板</Link>
-          <Link to="/manage/new" className="btn-primary">＋ 新建活动</Link>
+          <Link to="/checkin" className="btn-ghost !h-9">📲 核销台</Link>
+          <Link to="/manage/analytics" className="btn-ghost !h-9">📊 数据看板</Link>
+          <Link to="/manage/new" className="btn-primary !h-9">＋ 新建活动</Link>
         </div>
       </section>
 
@@ -90,7 +91,7 @@ export default function Manage() {
         <div className="card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[820px]">
-              <thead className="bg-slate-50">
+              <thead className="border-b border-line bg-mist/70">
                 <tr>
                   <th className="table-th">活动</th>
                   <th className="table-th">状态</th>
@@ -100,45 +101,45 @@ export default function Manage() {
                   <th className="table-th text-right">操作</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line/70">
                 {events.map((e) => {
                   const st = stats[e.id]
                   const meta = statusMeta(e.status, e.signup_deadline, (st?.signup_count || 0) >= e.capacity)
                   return (
-                    <tr key={e.id} className="hover:bg-slate-50/60">
+                    <tr key={e.id} className="group transition-colors hover:bg-mist/60">
                       <td className="table-td">
                         <div className="flex items-center gap-3">
-                          <span className="grid h-9 w-9 place-items-center rounded-lg bg-slate-100 text-lg">{e.cover_emoji}</span>
+                          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-line bg-mist/60 text-[16px]">{e.cover_emoji}</span>
                           <div className="min-w-0">
-                            <Link to={`/events/${e.id}`} className="block max-w-[220px] truncate font-semibold hover:text-indigo-700">{e.title}</Link>
-                            <p className="text-xs text-slate-400">{e.categories?.emoji} {e.categories?.name} · {e.venue}</p>
+                            <Link to={`/events/${e.id}`} className="block max-w-[220px] truncate text-[13px] font-semibold text-ink hover:text-brand-700">{e.title}</Link>
+                            <p className="mt-0.5 truncate text-[11px] text-slate-400">{e.categories?.emoji} {e.categories?.name} · {e.venue}</p>
                           </div>
                         </div>
                       </td>
                       <td className="table-td"><span className={cn('chip', meta.tone)}>{meta.text}</span></td>
-                      <td className="table-td whitespace-nowrap text-xs text-slate-500">
+                      <td className="table-td whitespace-nowrap text-[11.5px] text-slate-500">
                         {fmtDate(e.start_at)}<br />{fmtTime(e.start_at)} 开始
                       </td>
                       <td className="table-td w-40">
-                        <p className="mb-1 text-xs text-slate-500">{st?.signup_count || 0} / {e.capacity}</p>
+                        <p className="num mb-1.5 text-[11px] text-slate-500">{st?.signup_count || 0} / {e.capacity}</p>
                         <Progress value={st?.signup_count || 0} total={e.capacity} />
                       </td>
                       <td className="table-td">
-                        <span className={cn('font-semibold', (st?.checkin_rate || 0) >= 60 ? 'text-emerald-600' : 'text-slate-600')}>
+                        <span className={cn('num font-semibold', (st?.checkin_rate || 0) >= 60 ? 'text-emerald-600' : 'text-slate-600')}>
                           {st?.checkin_rate || 0}%
                         </span>
-                        <span className="ml-1 text-xs text-slate-400">({st?.checkin_count || 0})</span>
+                        <span className="num ml-1 text-[11px] text-slate-400">({st?.checkin_count || 0})</span>
                       </td>
                       <td className="table-td">
                         <div className="flex justify-end gap-1.5">
                           {e.status === 'draft' && (
-                            <button className="btn-soft !px-2.5 !py-1 !text-xs" onClick={() => setStatus(e, 'published')}>发布</button>
+                            <button className="btn-soft !h-7 !px-2.5 !text-[11.5px]" onClick={() => setStatus(e, 'published')}>发布</button>
                           )}
                           {e.status === 'published' && (
-                            <button className="btn-ghost !px-2.5 !py-1 !text-xs" onClick={() => setStatus(e, 'closed')}>结束</button>
+                            <button className="btn-ghost !h-7 !px-2.5 !text-[11.5px]" onClick={() => setStatus(e, 'closed')}>结束</button>
                           )}
-                          <Link to={`/checkin?event=${e.id}`} className="btn-ghost !px-2.5 !py-1 !text-xs">核销</Link>
-                          <Link to={`/manage/${e.id}`} className="btn-ghost !px-2.5 !py-1 !text-xs">编辑</Link>
+                          <Link to={`/checkin?event=${e.id}`} className="btn-ghost !h-7 !px-2.5 !text-[11.5px]">核销</Link>
+                          <Link to={`/manage/${e.id}`} className="btn-ghost !h-7 !px-2.5 !text-[11.5px]">编辑</Link>
                         </div>
                       </td>
                     </tr>

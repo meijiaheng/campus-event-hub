@@ -254,7 +254,7 @@ export default function EventForm() {
                 <button
                   key={emoji}
                   onClick={() => set('cover_emoji', emoji)}
-                  className={cn('grid h-8 place-items-center rounded-lg border text-lg', form.cover_emoji === emoji ? 'border-indigo-500 bg-indigo-50' : 'border-transparent hover:bg-slate-100')}
+                  className={cn('grid h-8 place-items-center rounded-lg border text-lg', form.cover_emoji === emoji ? 'border-brand-500 bg-brand-50' : 'border-transparent hover:bg-slate-100')}
                 >
                   {emoji}
                 </button>
@@ -265,7 +265,7 @@ export default function EventForm() {
                 <button
                   key={t}
                   onClick={() => set('cover_theme', t)}
-                  className={cn('h-7 flex-1 rounded-lg bg-gradient-to-br ring-offset-2', themeClass(t), form.cover_theme === t && 'ring-2 ring-indigo-500')}
+                  className={cn('h-7 flex-1 rounded-lg bg-gradient-to-br ring-offset-2', themeClass(t), form.cover_theme === t && 'ring-2 ring-brand-500')}
                   aria-label={t}
                 />
               ))}
@@ -279,7 +279,7 @@ export default function EventForm() {
                 type="checkbox"
                 checked={form.need_volunteer}
                 onChange={(e) => set('need_volunteer', e.target.checked)}
-                className="h-4 w-4 accent-indigo-600"
+                className="h-4 w-4 accent-brand-600"
               />
             </label>
             <p className="text-[11px] leading-relaxed text-slate-400">

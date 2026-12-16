@@ -34,7 +34,7 @@ export default function Ticket() {
 
   return (
     <div className="mx-auto max-w-md animate-floatUp">
-      <Link to="/me" className="no-print mb-4 inline-block text-sm text-slate-500 hover:text-indigo-600">← 返回我的票夹</Link>
+      <Link to="/me" className="no-print mb-4 inline-block text-sm text-slate-500 hover:text-brand-600">← 返回我的票夹</Link>
 
       <div className="overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-slate-200">
         <div className={cn('relative bg-gradient-to-br p-6 text-white', themeClass(event.cover_theme))}>
@@ -70,15 +70,15 @@ export default function Ticket() {
           </div>
 
           <div className="flex flex-col items-center gap-3">
-            <div className={cn('rounded-2xl border-4 p-3', checked ? 'border-emerald-300' : cancelled ? 'border-slate-200 opacity-40' : 'border-indigo-200')}>
+            <div className={cn('rounded-2xl border-4 p-3', checked ? 'border-emerald-300' : cancelled ? 'border-slate-200 opacity-40' : 'border-brand-200')}>
               <QRCodeSVG value={`CEH|${reg.ticket_no}|${reg.event_id}`} size={168} level="M" includeMargin={false} />
             </div>
-            <p className="font-mono text-lg font-bold tracking-[0.18em] text-slate-800">{reg.ticket_no}</p>
+            <p className="font-mono text-[16px] font-semibold tracking-tight tracking-[0.18em] text-slate-800">{reg.ticket_no}</p>
             <p className="text-center text-xs text-slate-500">入场时请向工作人员出示此二维码，或口述上方票号核销</p>
             <span
               className={cn(
                 'chip',
-                checked ? 'bg-emerald-50 text-emerald-700' : cancelled ? 'bg-slate-100 text-slate-500' : 'bg-indigo-50 text-indigo-700',
+                checked ? 'bg-emerald-50 text-emerald-700' : cancelled ? 'bg-slate-100 text-slate-500' : 'bg-brand-50 text-brand-700',
               )}
             >
               {checked ? `已核销 · ${fmtDateTime(reg.checked_in_at!)}` : cancelled ? '已取消' : '待核销 · 有效'}

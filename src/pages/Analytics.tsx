@@ -94,7 +94,7 @@ export default function Analytics() {
     <div className="space-y-6">
       <section className="flex flex-wrap items-end gap-3">
         <div>
-          <h1 className="text-2xl font-bold">数据看板</h1>
+          <h1 className="text-[22px] font-semibold tracking-tight">数据看板</h1>
           <p className="mt-1 text-sm text-slate-500">报名、核销、分类偏好与近 7 天趋势实时汇总</p>
         </div>
         <Link to="/manage" className="btn-ghost ml-auto">← 返回活动管理</Link>
@@ -117,9 +117,9 @@ export default function Analytics() {
                   <span className="text-slate-600">{c.emoji} {c.name}</span>
                   <span className="font-semibold text-slate-700">{c.value}</span>
                 </div>
-                <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
+                <div className="h-2 overflow-hidden rounded-full bg-slate-900/[.06]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-700"
+                    className="h-full rounded-full bg-brand-600 transition-all duration-700"
                     style={{ width: `${(c.value / maxCat) * 100}%` }}
                   />
                 </div>
@@ -135,7 +135,7 @@ export default function Analytics() {
               <div key={t.label} className="group flex flex-1 flex-col items-center justify-end gap-1">
                 <span className="text-[11px] font-medium text-slate-500 opacity-0 transition group-hover:opacity-100">{t.count}</span>
                 <div
-                  className={cn('w-full rounded-t-lg bg-gradient-to-t transition-all duration-500', t.count ? 'from-indigo-200 to-indigo-500' : 'from-slate-100 to-slate-200')}
+                  className={cn('w-full rounded-t-md transition-all duration-500', t.count ? 'bg-brand-500' : 'bg-slate-200')}
                   style={{ height: `${Math.max(4, (t.count / maxTrend) * 130)}px` }}
                 />
                 <span className="text-[11px] text-slate-400">{t.label}</span>
@@ -159,11 +159,11 @@ export default function Analytics() {
                   <span className="text-slate-500">报名 {signup} · 核销 {checkin} · {fmtDate(event.start_at)}</span>
                 </div>
                 <div className="space-y-1">
-                  <div className="h-2 overflow-hidden rounded-full bg-slate-100">
-                    <div className="h-full rounded-full bg-gradient-to-r from-indigo-400 to-indigo-600" style={{ width: `${(signup / max) * 100}%` }} />
+                  <div className="h-1.5 overflow-hidden rounded-full bg-slate-900/[.06]">
+                    <div className="h-full rounded-full bg-brand-600" style={{ width: `${(signup / max) * 100}%` }} />
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-slate-100">
-                    <div className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-500" style={{ width: `${(checkin / max) * 100}%` }} />
+                  <div className="h-1.5 overflow-hidden rounded-full bg-slate-900/[.06]">
+                    <div className="h-full rounded-full bg-emerald-500" style={{ width: `${(checkin / max) * 100}%` }} />
                   </div>
                 </div>
               </div>
@@ -171,7 +171,7 @@ export default function Analytics() {
           })}
         </div>
         <div className="mt-4 flex gap-4 text-[11px] text-slate-400">
-          <span className="flex items-center gap-1"><i className="h-2 w-4 rounded-full bg-indigo-500" /> 报名人数</span>
+          <span className="flex items-center gap-1"><i className="h-2 w-4 rounded-full bg-brand-500" /> 报名人数</span>
           <span className="flex items-center gap-1"><i className="h-2 w-4 rounded-full bg-emerald-500" /> 实际核销</span>
         </div>
       </section>

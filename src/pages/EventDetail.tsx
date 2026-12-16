@@ -133,7 +133,7 @@ export default function EventDetail() {
 
   return (
     <div className="animate-floatUp space-y-6">
-      <Link to="/" className="text-sm text-slate-500 hover:text-indigo-600">← 返回活动列表</Link>
+      <Link to="/" className="text-sm text-slate-500 hover:text-brand-600">← 返回活动列表</Link>
 
       <div className={cn('relative overflow-hidden rounded-3xl bg-gradient-to-br p-6 text-white sm:p-9', themeClass(event.cover_theme))}>
         <span className="absolute -right-6 -top-8 select-none text-[160px] leading-none opacity-20">{event.cover_emoji}</span>
@@ -142,7 +142,7 @@ export default function EventDetail() {
           <span className="chip bg-white text-slate-800">{meta?.text}</span>
           {event.need_volunteer && <span className="chip bg-amber-300/90 text-amber-900">招募志愿者</span>}
         </div>
-        <h1 className="relative mt-4 max-w-3xl text-2xl font-bold leading-snug sm:text-3xl">{event.title}</h1>
+        <h1 className="relative mt-4 max-w-3xl text-[22px] font-semibold tracking-tight leading-snug sm:text-3xl">{event.title}</h1>
         {event.subtitle && <p className="relative mt-2 max-w-2xl text-sm text-white/85">{event.subtitle}</p>}
         <div className="relative mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/90">
           <span>🕒 {fmtRange(event.start_at, event.end_at)}</span>
@@ -274,7 +274,7 @@ export default function EventDetail() {
               <div className="flex items-end justify-between">
                 <div>
                   <p className="text-xs text-slate-500">报名进度</p>
-                  <p className="mt-1 text-2xl font-bold">
+                  <p className="mt-1 text-[22px] font-semibold tracking-tight">
                     {signupCount}
                     <span className="ml-1 text-sm font-medium text-slate-400">/ {event.capacity} 人</span>
                   </p>

@@ -108,43 +108,68 @@ export default function Home() {
   }, [events, stats])
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-700 via-violet-700 to-fuchsia-600 px-6 py-10 text-white sm:px-10 sm:py-12">
-        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
-        <div className="absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-fuchsia-300/20 blur-3xl" />
-        <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+      <section className="aurora relative overflow-hidden rounded-[26px] px-6 py-11 text-white shadow-[0_30px_70px_-40px_rgba(11,18,32,.65)] sm:px-11 sm:py-14">
+        <div className="pointer-events-none absolute inset-0 aurora-grid opacity-70" />
+        <div className="relative grid gap-10 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
           <div>
-            <span className="chip bg-white/15 text-white backdrop-blur">🎯 校园活动 · 一站式发布与核销</span>
-            <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">
-              发现校园里的每一场好活动
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.07] px-3 py-1.5 text-[11.5px] font-medium text-white/85 backdrop-blur">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              </span>
+              校园活动 · 发布 / 报名 / 核销 一体化
+            </span>
+            <h1 className="mt-5 text-[26px] font-semibold leading-[1.18] tracking-tightest sm:text-[42px] sm:leading-[1.15]">
+              发现校园里的
+              <br className="hidden sm:block" />
+              每一场好活动
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80">
-              线上报名领票、现场扫码核销、志愿者岗位招募，AI 根据你的兴趣为你推荐。当前有 {totals.events} 场活动在进行中。
+            <p className="mt-4 max-w-[32rem] text-[13px] leading-relaxed text-white/60 sm:text-[13.5px]">
+              线上报名领票、扫码核销、志愿者招募，AI 按你的兴趣实时推荐。当前在线{' '}
+              <span className="whitespace-nowrap font-medium text-white">{totals.events} 场活动</span>。
             </p>
-            <div className="mt-6 flex max-w-lg items-center gap-2 rounded-2xl bg-white p-1.5 shadow-lg">
-              <span className="pl-3 text-slate-400">🔍</span>
+
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="mt-7 flex max-w-[31rem] items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[.06] p-1.5 backdrop-blur-xl transition focus-within:border-white/25 focus-within:bg-white/[.09]"
+            >
+              <svg viewBox="0 0 20 20" className="ml-2 h-4 w-4 shrink-0 text-white/45" aria-hidden>
+                <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.6" fill="none" />
+                <path d="M13 13l4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
               <input
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
                 placeholder="搜索活动名称、场地或标签…"
-                className="min-w-0 flex-1 bg-transparent py-2 text-sm text-ink outline-none placeholder:text-slate-400"
+                className="h-9 min-w-0 flex-1 bg-transparent px-1 text-[13.5px] text-white outline-none placeholder:text-white/40"
               />
-              <button className="btn-primary !rounded-xl !px-4 !py-2">搜索</button>
-            </div>
+              <button className="h-9 shrink-0 rounded-xl bg-white px-4 text-[13px] font-semibold text-ink transition hover:bg-slate-100 active:translate-y-px">
+                搜索
+              </button>
+            </form>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/[.06] backdrop-blur-xl">
             {[
               ['本周场次', totals.week, '场'],
               ['累计报名', totals.signup, '人次'],
               ['平均核销率', totals.rate, '%'],
               ['在线活动', totals.events, '个'],
-            ].map(([label, value, unit]) => (
-              <div key={label as string} className="rounded-2xl bg-white/10 p-4 backdrop-blur">
-                <p className="text-xs text-white/70">{label}</p>
-                <p className="mt-1 text-2xl font-bold">
+            ].map(([label, value, unit], i) => (
+              <div
+                key={label as string}
+                className={cn(
+                  'px-5 py-5 transition-colors hover:bg-white/[.05]',
+                  i % 2 === 0 && 'border-r border-white/[.08]',
+                  i < 2 && 'border-b border-white/[.08]',
+                )}
+              >
+                <p className="text-[11.5px] font-medium tracking-wide text-white/50">{label}</p>
+                <p className="num mt-2 text-[26px] font-semibold leading-none text-white">
                   {value as number}
-                  <span className="ml-0.5 text-xs font-medium text-white/70">{unit}</span>
+                  <span className="ml-1 text-[11.5px] font-medium text-white/45">{unit}</span>
                 </p>
               </div>
             ))}
@@ -155,14 +180,20 @@ export default function Home() {
       {/* AI 推荐 */}
       {profile && suggestions.length > 0 && (
         <section>
-          <div className="mb-3 flex items-end justify-between">
+          <div className="mb-4 flex items-end justify-between gap-4">
             <div>
-              <h2 className="text-lg font-bold">🧠 为你推荐</h2>
-              <p className="text-xs text-slate-500">
-                基于你的兴趣标签「{(profile.interests || []).slice(0, 4).join('、') || '未设置'}」与历史报名，AI 实时计算匹配度
+              <div className="flex items-center gap-2">
+                <span className="kicker">✦ AI Match</span>
+                <h2 className="section-title">为你推荐</h2>
+              </div>
+              <p className="muted mt-1.5">
+                基于你的兴趣「{(profile.interests || []).slice(0, 4).join('、') || '未设置'}」与历史报名，按匹配度排序
               </p>
             </div>
-            <Link to="/me" className="text-xs font-medium text-indigo-600 hover:underline">
+            <Link
+              to="/me"
+              className="shrink-0 text-[12.5px] font-medium text-slate-500 transition hover:text-brand-700"
+            >
               调整兴趣 →
             </Link>
           </div>
@@ -176,45 +207,79 @@ export default function Home() {
 
       {/* 筛选 */}
       <section>
-        <div className="mb-4 flex flex-wrap items-center gap-2">
-          <div className="flex rounded-xl bg-slate-100 p-1">
-            {([
-              ['upcoming', '即将开始'],
-              ['ongoing', '进行中'],
-              ['ended', '已结束'],
-            ] as const).map(([key, label]) => (
-              <button
-                key={key}
-                onClick={() => setTab(key)}
-                className={cn('rounded-lg px-3.5 py-1.5 text-sm font-medium transition', tab === key ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500')}
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="section-title">全部活动</h2>
+            <p className="muted mt-1">按状态、分类浏览，或直接搜索关键词</p>
+          </div>
+          <span className="num text-[12px] text-slate-400">{filtered.length} 场结果</span>
+        </div>
+
+        <div className="card mb-4 p-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex rounded-xl bg-slate-100/90 p-1">
+              {([
+                ['upcoming', '即将开始'],
+                ['ongoing', '进行中'],
+                ['ended', '已结束'],
+              ] as const).map(([key, label]) => (
+                <button
+                  key={key}
+                  onClick={() => setTab(key)}
+                  className={cn(
+                    'rounded-lg px-3.5 py-1.5 text-[12.5px] font-medium transition-all duration-200',
+                    tab === key ? 'bg-white text-ink shadow-soft' : 'text-slate-500 hover:text-slate-700',
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="relative">
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value as 'time' | 'hot')}
+                className="h-9 cursor-pointer appearance-none rounded-xl border border-line bg-white pl-3 pr-8 text-[12.5px] font-medium text-slate-600 outline-none transition hover:border-slate-300 focus:border-brand-400"
               >
-                {label}
+                <option value="time">按时间排序</option>
+                <option value="hot">按热度排序</option>
+              </select>
+              <svg viewBox="0 0 12 12" className="pointer-events-none absolute right-2.5 top-1/2 h-2.5 w-2.5 -translate-y-1/2 text-slate-400" aria-hidden>
+                <path d="M2 4.5L6 8.5l4-4" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+              </svg>
+            </div>
+
+            
+          </div>
+
+          <div className="mt-2 flex gap-1.5 overflow-x-auto border-t border-line/70 pt-2 scroll-hide">
+            <button
+              onClick={() => setCatId('all')}
+              className={cn(
+                'chip shrink-0 border px-3 transition-colors',
+                catId === 'all'
+                  ? 'border-transparent bg-ink text-white'
+                  : 'border-line bg-white text-slate-600 hover:border-slate-300 hover:text-ink',
+              )}
+            >
+              全部
+            </button>
+            {cats.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => setCatId(c.id)}
+                className={cn(
+                  'chip shrink-0 border px-3 transition-colors',
+                  catId === c.id
+                    ? 'border-transparent bg-ink text-white'
+                    : 'border-line bg-white text-slate-600 hover:border-slate-300 hover:text-ink',
+                )}
+              >
+                <span className="text-[12px]">{c.emoji}</span> {c.name}
               </button>
             ))}
           </div>
-          <select value={sort} onChange={(e) => setSort(e.target.value as 'time' | 'hot')} className="input !w-auto !py-2">
-            <option value="time">按时间排序</option>
-            <option value="hot">按热度排序</option>
-          </select>
-          <span className="ml-auto text-xs text-slate-400">共 {filtered.length} 场</span>
-        </div>
-
-        <div className="mb-5 flex gap-2 overflow-x-auto pb-1 scroll-hide">
-          <button
-            onClick={() => setCatId('all')}
-            className={cn('chip shrink-0 border px-3 py-1.5', catId === 'all' ? 'border-indigo-500 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-600')}
-          >
-            全部活动
-          </button>
-          {cats.map((c) => (
-            <button
-              key={c.id}
-              onClick={() => setCatId(c.id)}
-              className={cn('chip shrink-0 border px-3 py-1.5', catId === c.id ? 'border-indigo-500 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-600')}
-            >
-              {c.emoji} {c.name}
-            </button>
-          ))}
         </div>
 
         {loading ? (

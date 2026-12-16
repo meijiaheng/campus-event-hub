@@ -98,12 +98,12 @@ export interface EventStat {
 }
 
 export const EVENT_THEMES: Record<string, string> = {
-  indigo: 'from-indigo-500 via-violet-500 to-fuchsia-500',
-  sunset: 'from-orange-400 via-rose-500 to-pink-500',
-  ocean: 'from-sky-400 via-cyan-500 to-teal-500',
-  forest: 'from-emerald-400 via-green-500 to-lime-500',
-  night: 'from-slate-700 via-slate-900 to-indigo-900',
-  candy: 'from-pink-400 via-fuchsia-400 to-purple-500',
+  indigo: 'from-indigo-600 via-indigo-700 to-violet-800',
+  sunset: 'from-orange-600 via-rose-700 to-rose-900',
+  ocean: 'from-sky-600 via-cyan-700 to-teal-800',
+  forest: 'from-emerald-600 via-emerald-700 to-teal-900',
+  night: 'from-slate-800 via-slate-900 to-indigo-950',
+  candy: 'from-fuchsia-600 via-purple-700 to-indigo-900',
 }
 
 export const COVER_EMOJIS = ['🎉', '🎤', '🏀', '💻', '🎨', '📚', '🚀', '🎬', '🎸', '🧪', '🌱', '🏆']

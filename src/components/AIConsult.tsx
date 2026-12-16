@@ -158,7 +158,7 @@ export default function AIConsult({ open, onClose }: { open: boolean; onClose: (
 
       <aside className="fixed inset-y-0 right-0 z-[61] flex w-full max-w-[26rem] animate-slideIn flex-col border-l border-slate-200 bg-white shadow-2xl">
         <header className="flex items-center gap-3 border-b border-slate-100 px-4 py-3.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-sky-500 text-lg shadow-lift">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-600 via-brand-600 to-sky-500 text-lg shadow-lift">
             🤖
           </span>
           <div className="min-w-0 flex-1">
@@ -182,7 +182,7 @@ export default function AIConsult({ open, onClose }: { open: boolean; onClose: (
                 className={cn(
                   'max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed',
                   m.role === 'user'
-                    ? 'rounded-br-md bg-indigo-600 text-white'
+                    ? 'rounded-br-md bg-brand-600 text-white'
                     : m.error
                       ? 'rounded-bl-md bg-rose-50 text-rose-700'
                       : 'rounded-bl-md bg-slate-100 text-slate-800',
@@ -196,7 +196,7 @@ export default function AIConsult({ open, onClose }: { open: boolean; onClose: (
           {messages.length <= 1 && (
             <div className="flex flex-wrap gap-2 pt-1">
               {QUICK_ASKS.map((q) => (
-                <button key={q} onClick={() => ask(q)} className="chip border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-700">
+                <button key={q} onClick={() => ask(q)} className="chip border border-slate-200 bg-white text-slate-600 hover:border-brand-300 hover:text-brand-700">
                   {q}
                 </button>
               ))}
@@ -206,7 +206,7 @@ export default function AIConsult({ open, onClose }: { open: boolean; onClose: (
         </div>
 
         <footer className="border-t border-slate-100 px-3 py-3">
-          <div className="flex items-end gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 focus-within:border-indigo-400 focus-within:ring-4 focus-within:ring-indigo-100">
+          <div className="flex items-end gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 focus-within:border-brand-400 focus-within:ring-4 focus-within:ring-brand-100">
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}

@@ -84,44 +84,49 @@ export default function MySpace() {
 
   return (
     <div className="space-y-6">
-      <section className="card flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
-        <Avatar name={profile.nickname} size={64} />
+      <section className="card flex flex-col gap-5 p-6 sm:flex-row sm:items-center">
+        <Avatar name={profile.nickname} size={60} />
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl font-bold">{profile.nickname}</h1>
+            <h1 className="text-[19px] font-semibold tracking-tight">{profile.nickname}</h1>
             <Tag tone="indigo">{ROLE_LABEL[profile.role]}</Tag>
           </div>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="muted mt-1">
             {[profile.college, profile.grade, profile.student_no && `学号 ${profile.student_no}`].filter(Boolean).join(' · ') || '完善档案信息，让推荐更准确'}
           </p>
-          <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
             {(profile.interests || []).map((t) => <Tag key={t}>#{t}</Tag>)}
-            {!(profile.interests || []).length && <span className="text-xs text-slate-400">还没有选择兴趣标签</span>}
+            {!(profile.interests || []).length && <span className="text-[11.5px] text-slate-400">还没有选择兴趣标签</span>}
           </div>
         </div>
-        <div className="grid grid-cols-3 gap-3 text-center sm:ml-auto">
+        <div className="grid grid-cols-3 gap-2 sm:ml-auto">
           {[
             ['待核销', activeCount],
             ['已核销', checkinCount],
             ['志愿时长', hours],
           ].map(([label, value]) => (
-            <div key={label as string} className="rounded-xl bg-slate-50 px-3 py-2">
-              <p className="text-lg font-bold text-indigo-700">{value as number}</p>
-              <p className="text-[11px] text-slate-500">{label}</p>
+            <div key={label as string} className="min-w-[84px] rounded-xl border border-line bg-white px-3 py-2.5 text-center">
+              <p className="num text-[18px] font-semibold leading-none tracking-tight text-ink">{value as number}</p>
+              <p className="mt-1.5 text-[11px] text-slate-400">{label}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <div className="flex gap-1 overflow-x-auto rounded-xl bg-slate-100 p-1 scroll-hide">
+      <div className="flex gap-1 overflow-x-auto rounded-xl border border-line bg-white p-1 scroll-hide">
         {TABS.map(([key, label, count]) => (
           <button
             key={key}
             onClick={() => setTab(key)}
-            className={cn('shrink-0 rounded-lg px-4 py-2 text-sm font-medium transition', tab === key ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500')}
+            className={cn(
+              'shrink-0 rounded-lg px-4 py-1.5 text-[12.5px] font-medium transition-all duration-200',
+              tab === key ? 'bg-ink text-white shadow-soft' : 'text-slate-500 hover:text-ink',
+            )}
           >
             {label}
-            {typeof count === 'number' && count > 0 && <span className="ml-1 text-xs text-slate-400">{count}</span>}
+            {typeof count === 'number' && count > 0 && (
+              <span className={cn('num ml-1 text-[11px]', tab === key ? 'text-white/50' : 'text-slate-400')}>{count}</span>
+            )}
           </button>
         ))}
       </div>
@@ -142,7 +147,7 @@ export default function MySpace() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Link to={`/events/${e.id}`} className="truncate text-sm font-semibold hover:text-indigo-700">{e.title}</Link>
+                      <Link to={`/events/${e.id}`} className="truncate text-sm font-semibold hover:text-brand-700">{e.title}</Link>
                       <span className={cn('chip', meta.tone)}>{meta.text}</span>
                       {r.status === 'checked_in' && <Tag tone="emerald">已核销</Tag>}
                       {r.status === 'cancelled' && <Tag tone="rose">已取消</Tag>}
@@ -212,7 +217,7 @@ export default function MySpace() {
                 <button
                   key={t}
                   onClick={() => setInterests((prev) => (active ? prev.filter((x) => x !== t) : [...prev, t]))}
-                  className={cn('chip border px-3 py-1.5 transition', active ? 'border-indigo-500 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-600')}
+                  className={cn('chip border px-3 py-1.5 transition', active ? 'border-brand-500 bg-brand-600 text-white' : 'border-slate-200 bg-white text-slate-600')}
                 >
                   {t}
                 </button>
