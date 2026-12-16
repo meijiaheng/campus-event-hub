@@ -77,7 +77,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
-            {profile?.role !== 'student' && (
+            {profile && profile.role !== 'student' && (
               <Link to="/manage/new" className="btn-primary hidden !h-9 !px-3.5 sm:inline-flex">
                 <span className="text-[15px] leading-none">＋</span> 发布活动
               </Link>

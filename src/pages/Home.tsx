@@ -188,13 +188,11 @@ export default function Home() {
                 </p>
 
                 <ul className="mt-4 space-y-2">
-                  {[
-                    ['🎫', '一键报名，生成电子票与二维码'],
-                    ['🧠', '按兴趣推荐，AI 帮你挑活动'],
-                    ['🤝', '志愿岗位报名与时长累计'],
-                  ].map(([icon, text]) => (
+                  {['一键报名，生成电子票与二维码', '按兴趣推荐，AI 帮你挑活动', '志愿岗位报名与时长累计'].map((text) => (
                     <li key={text} className="flex items-center gap-2 text-[12px] text-white/70">
-                      <span className="text-[13px] leading-none">{icon}</span>
+                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-brand-300" aria-hidden>
+                        <path d="M3.2 8.4l3.1 3.1 6.5-6.9" stroke="currentColor" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
                       {text}
                     </li>
                   ))}
