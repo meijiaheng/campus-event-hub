@@ -4,6 +4,7 @@ import { useAuth } from '../context/Auth'
 import { ROLE_LABEL } from '../lib/types'
 import { cn } from '../lib/utils'
 import { Avatar } from './ui'
+import AIConsult from './AIConsult'
 
 const NAV = [
   { to: '/', label: '发现活动', icon: '🧭' },
@@ -15,6 +16,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const { profile, signOut } = useAuth()
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [aiOpen, setAiOpen] = useState(false)
 
   const links = NAV.filter((n) => !n.managerOnly || profile?.role === 'organizer' || profile?.role === 'admin')
 
@@ -47,6 +49,13 @@ export default function Layout({ children }: { children: ReactNode }) {
                 {item.label}
               </NavLink>
             ))}
+
+            <button
+              onClick={() => setAiOpen(true)}
+              className="ml-1 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-500 px-3.5 py-2 text-sm font-semibold text-white shadow-lift transition hover:brightness-110 active:scale-[.98]"
+            >
+              <span className="text-base leading-none">🤖</span> AI 咨询
+            </button>
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
@@ -125,8 +134,18 @@ export default function Layout({ children }: { children: ReactNode }) {
               {item.label}
             </NavLink>
           ))}
+
+          <button
+            onClick={() => setAiOpen(true)}
+            className="flex flex-col items-center gap-0.5 rounded-lg px-4 py-1 text-[11px] text-violet-600"
+          >
+            <span className="text-lg leading-none">🤖</span>
+            AI 咨询
+          </button>
         </div>
       </nav>
+
+      <AIConsult open={aiOpen} onClose={() => setAiOpen(false)} />
     </div>
   )
 }

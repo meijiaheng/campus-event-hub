@@ -14,13 +14,15 @@
 | 现场核销 | 扫码枪 / 手工输入票号核销、重复核销拦截、核销流水留痕、名单导出 CSV |
 | 志愿者管理 | 岗位发布、名额与志愿时长、报名/退出、录用状态流转 |
 | AI 智能匹配 | 兴趣标签 Jaccard 相似度 + 历史分类偏好 + 活动热度 + 时间新鲜度四因子加权打分，输出匹配度与推荐理由 |
+| AI 咨询 | 导航栏常驻入口，右侧抽屉对话面板；接入硅基流动大模型，注入真实活动数据与用户画像作答，SSE 流式输出 |
 | 数据看板 | 报名/核销 KPI、分类分布、近 7 天报名趋势、活动热度 TOP5 |
 
 ## 二、技术栈
 
 - 前端：React 18 + TypeScript + Vite 5 + Tailwind CSS 3 + React Router 6
 - 后端：Supabase（PostgreSQL 15 + Auth + Row Level Security + PL/pgSQL RPC）
-- 部署：Vercel（静态托管 + SPA 路由重写）+ GitHub（源码托管）
+- AI 能力：硅基流动 SiliconFlow（OpenAI 兼容接口，默认 `deepseek-ai/DeepSeek-V4.1-Flash`）+ Vercel Serverless Function 服务端代理
+- 部署：Vercel（静态托管 + SPA 路由重写 + Serverless Function）+ GitHub（源码托管）
 - 二维码：qrcode.react
 
 ## 三、目录结构
@@ -41,7 +43,9 @@ campus-event-hub/
 ├─ supabase/
 │  ├─ schema.sql         # 建表 / 索引 / 触发器 / RLS 策略 / RPC 函数（可重复执行）
 │  └─ seed.sql           # 演示账号、7 场活动、报名、志愿岗位与评价数据
-├─ vercel.json           # SPA 路由重写与安全响应头
+├─ api/
+│  └─ ai-consult.ts      # AI 咨询服务端代理：注入系统提示词 + SSE 流式转发（密钥只在服务端）
+├─ vercel.json           # SPA 路由重写（排除 /api）与安全响应头
 └─ .env.example          # 环境变量样例
 ```
 
@@ -78,6 +82,10 @@ npm run build             # 产物输出到 dist/
    主办方按 `organizer_id` 隔离；统计口径通过 `event_stats()` 只返回聚合数字，不泄露个人信息。
 4. **票号规则**：`CEH + YYMMDD + 6 位随机码`，全局唯一并由数据库唯一索引兜底。
 5. **推荐可解释**：每个推荐项都附带「匹配度 + 理由 + 命中标签」，避免黑箱推荐。
+6. **AI 咨询不裸奔**：前端只 POST 到 `/api/ai-consult`，硅基流动 API Key 存在 Vercel 环境变量
+   `SILICONFLOW_API_KEY` 中，由 Node Serverless Function 读取并转发；系统提示词把"在售活动 +
+   用户兴趣 + 推荐 Top3"作为事实上下文注入，模型只允许引用给定数据，杜绝编造活动与名额；
+   上游 SSE 增量在函数内解析后以纯文本流写回，首字延迟约 1 秒，失败时返回可读错误而不是白屏。
 
 ## 八、线上部署信息
 
@@ -93,3 +101,12 @@ npm run build             # 产物输出到 dist/
 > 说明：`src/lib/supabase.ts` 内置了公共项目地址与 anon key 作为兜底，因此 Vercel 不配置环境变量也能构建；
 > 如需切换到自己的项目，配置 `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` 即可覆盖。
 > anon key 本就随前端下发，数据安全由 8 张表的 RLS 策略保证，请勿在前端使用 service_role key。
+
+## 九、AI 咨询功能配置
+
+1. 登录 [cloud.siliconflow.cn](https://cloud.siliconflow.cn) → **API 密钥** → 新建，复制以 `sk-`/`pk-` 开头的密钥；
+2. Vercel 项目 → **Settings → Environment Variables** 新增 `SILICONFLOW_API_KEY`（Production / Preview / Development 全选）；
+3. 可选 `SILICONFLOW_MODEL` 覆盖默认模型（默认 `deepseek-ai/DeepSeek-V4.1-Flash`，实测首字约 1.3 秒）；
+4. 本地开发时把同样两行写进 `.env.local`（该文件已被 `.gitignore` 忽略）。
+
+> 密钥绝对不要加 `VITE_` 前缀 —— 加了会被 Vite 打进前端产物，等于公开泄露。
