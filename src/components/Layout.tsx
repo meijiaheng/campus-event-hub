@@ -5,6 +5,7 @@ import { ROLE_LABEL } from '../lib/types'
 import { cn } from '../lib/utils'
 import { Avatar } from './ui'
 import AIConsult from './AIConsult'
+import GuestGate from './GuestGate'
 
 const NAV = [
   { to: '/', label: '发现活动', icon: '🧭' },
@@ -189,6 +190,8 @@ export default function Layout({ children }: { children: ReactNode }) {
       </nav>
 
       <AIConsult open={aiOpen} onClose={() => setAiOpen(false)} />
+
+      {!profile && <GuestGate />}
     </div>
   )
 }

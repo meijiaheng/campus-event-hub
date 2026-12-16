@@ -151,66 +151,29 @@ export default function Home() {
             </form>
           </div>
 
-          {profile ? (
-            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/[.06] backdrop-blur-xl">
-              {[
-                ['本周场次', totals.week, '场'],
-                ['累计报名', totals.signup, '人次'],
-                ['平均核销率', totals.rate, '%'],
-                ['在线活动', totals.events, '个'],
-              ].map(([label, value, unit], i) => (
-                <div
-                  key={label as string}
-                  className={cn(
-                    'px-5 py-5 transition-colors hover:bg-white/[.05]',
-                    i % 2 === 0 && 'border-r border-white/[.08]',
-                    i < 2 && 'border-b border-white/[.08]',
-                  )}
-                >
-                  <p className="text-[11.5px] font-medium tracking-wide text-white/50">{label}</p>
-                  <p className="num mt-2 text-[26px] font-semibold leading-none text-white">
-                    {value as number}
-                    <span className="ml-1 text-[11.5px] font-medium text-white/45">{unit}</span>
-                  </p>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="relative overflow-hidden rounded-2xl border border-white/12 bg-white/[.07] p-6 backdrop-blur-xl">
-              <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brand-400/25 blur-3xl" />
-              <div className="relative">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-white/70 ring-1 ring-inset ring-white/10">
-                  <span className="h-1 w-1 rounded-full bg-amber-400" /> 游客模式
-                </span>
-                <h2 className="mt-3.5 text-[17px] font-semibold tracking-tight text-white">登录后，才算真正开始</h2>
-                <p className="mt-1.5 text-[11.5px] leading-relaxed text-white/45">
-                  现在可以自由浏览活动；报名、领票与个性化推荐需要先登录。
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/[.06] backdrop-blur-xl">
+            {[
+              ['本周场次', totals.week, '场'],
+              ['累计报名', totals.signup, '人次'],
+              ['平均核销率', totals.rate, '%'],
+              ['在线活动', totals.events, '个'],
+            ].map(([label, value, unit], i) => (
+              <div
+                key={label as string}
+                className={cn(
+                  'px-5 py-5 transition-colors hover:bg-white/[.05]',
+                  i % 2 === 0 && 'border-r border-white/[.08]',
+                  i < 2 && 'border-b border-white/[.08]',
+                )}
+              >
+                <p className="text-[11.5px] font-medium tracking-wide text-white/50">{label}</p>
+                <p className="num mt-2 text-[26px] font-semibold leading-none text-white">
+                  {value as number}
+                  <span className="ml-1 text-[11.5px] font-medium text-white/45">{unit}</span>
                 </p>
-
-                <ul className="mt-4 space-y-2">
-                  {['一键报名，生成电子票与二维码', '按兴趣推荐，AI 帮你挑活动', '志愿岗位报名与时长累计'].map((text) => (
-                    <li key={text} className="flex items-center gap-2 text-[12px] text-white/70">
-                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-brand-300" aria-hidden>
-                        <path d="M3.2 8.4l3.1 3.1 6.5-6.9" stroke="currentColor" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                      {text}
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  to="/login"
-                  className="mt-5 flex h-10 items-center justify-center gap-1.5 rounded-xl bg-white text-[13px] font-semibold text-ink transition hover:bg-slate-100 active:translate-y-px"
-                >
-                  立即登录 / 注册
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden>
-                    <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </Link>
-                <p className="mt-2.5 text-center text-[10.5px] text-white/30">演示账号 student@campus.edu.cn · 密码 123456</p>
               </div>
-            </div>
-          )}
+            ))}
+          </div>
         </div>
       </section>
 
